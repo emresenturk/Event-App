@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ----------------------------------------------------------------------------
+// OLTP Models
+// ----------------------------------------------------------------------------
+
+model Attendee {
+  id                 String        @id @default(uuid())
+  class              String
+  name               String
+  title              String?
+  company            String?
+  email              String        @unique
+  phone              String?
+  address            String?
+  source             String?       @default("organic") // "organic" or "sponsor"
+  status             String        @default("CONFIRMED") // "WAITLIST", "CONFIRMED", "CANCELLED"
+  entitlements       String        // JSON string e.g. '["VIP_LOUNGE", "PRESS_ROOM"]'
+  
+  // Enriched via CRM Sync stream processing
+  crmAccountId       String?
+  industry           String?
+  accountTier        String?
+  contractSizeRange  String?
+  
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  orders             Order[]
+  checkIns           CheckInEvent[]
+  
+  sponsorPackageId   String?
+  sponsorPackage     SponsorPackage? @relation(fields: [sponsorPackageId], references: [id])
+}
+
+model Order {
+  id           String      @id @default(uuid())
+  amount       Int         // In cents
+  currency     String      @default("USD")
+  method       String      @default("CARD")
+  status       String      @default("PENDING")
+  gatewayRef   String?
+  invoiceNo    String?
+
+  attendeeId   String
+  attendee     Attendee    @relation(fields: [attendeeId], references: [id])
+
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model SponsorPackage {
+  id              String      @id @default(uuid())
+  type            String      // "BRONZE", "SILVER", "GOLD"
+  price           Int         // In cents
+  includedPasses  Int
+  remainingPasses Int
+  company         String
+  billingContact  String
+
+  attendees       Attendee[]
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model CheckInEvent {
+  id         String   @id @default(uuid())
+  attendeeId String
+  attendee   Attendee @relation(fields: [attendeeId], references: [id])
+  timestamp  DateTime @default(now())
+  scannerId  String
+  venueGate  String
+  result     String   // "SUCCESS", "DENIED"
+
+  @@index([attendeeId])
+}
+
+// ----------------------------------------------------------------------------
+// OLAP Models (For Executive Dashboard)
+// Updated by the Stream Worker processing Redis Events
+// ----------------------------------------------------------------------------
+
+model AnalyticsDashboard {
+  id                 String   @id @default("singleton")
+  totalRevenue       Int      @default(0)
+  totalRegistrations Int      @default(0)
+  totalCheckIns      Int      @default(0)
+  
+  // JSON aggregations as strings in SQLite
+  classMix           String   @default("{}") // e.g. '{"CUSTOMER": 1500, "PARTNER": 200}'
+  geoMix             String   @default("{}") // e.g. '{"US": 1200, "UK": 300}'
+  industryMix        String   @default("{}") // e.g. '{"Tech": 500, "Finance": 400}'
+  accountTierMix     String   @default("{}") // e.g. '{"Enterprise": 600, "Mid-Market": 900}'
+  
+  lastUpdatedAt      DateTime @default(now())
+}

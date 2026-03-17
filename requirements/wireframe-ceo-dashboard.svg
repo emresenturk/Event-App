@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1200" height="800" fill="#ffffff" stroke="#555" stroke-width="1"/>
+  <rect x="0" y="0" width="1200" height="80" fill="#f0f0f0" stroke="#555" stroke-width="1"/>
+  <text x="16" y="46.0" font-size="24" fill="#333">Executive View</text>
+  <rect x="0" y="80" width="260" height="720" fill="#fafafa" stroke="#555" stroke-width="1"/>
+  <text x="16" y="120" font-size="16" fill="#333">Nav</text>
+  <g>
+    <rect x="260" y="80" width="940" height="720" fill="#ffffff" stroke="#555" stroke-width="1"/>
+    <text x="300" y="140" font-size="20">CEO Dashboard</text>
+    <rect x="300" y="170" width="200" height="90" fill="#fff" stroke="#555"/><text x="310" y="200" font-size="14">Total Registrations</text><text x="310" y="230" font-size="20">--</text>
+    <rect x="520" y="170" width="200" height="90" fill="#fff" stroke="#555"/><text x="530" y="200" font-size="14">Mix by Class</text><text x="530" y="230" font-size="20">--</text>
+    <rect x="740" y="170" width="200" height="90" fill="#fff" stroke="#555"/><text x="750" y="200" font-size="14">Sponsorship Revenue</text><text x="750" y="230" font-size="20">--</text>
+    <rect x="960" y="170" width="200" height="90" fill="#fff" stroke="#555"/><text x="970" y="200" font-size="14">Checked-in Now</text><text x="970" y="230" font-size="20">--</text>
+    <text x="300" y="290" font-size="16">Geo Heatmap</text>
+    <rect x="300" y="310" width="520" height="300" fill="#fff" stroke="#555"/><text x="310" y="330" font-size="14">[Map]</text>
+    <text x="840" y="290" font-size="16">By Industry / Tier</text>
+    <rect x="840" y="310" width="240" height="300" fill="#fff" stroke="#555"/><text x="850" y="330" font-size="14">[Bar/Donut]</text>
+    <text x="300" y="640" font-size="16">Top Accounts On-site</text>
+    <rect x="300" y="660" width="780" height="100" fill="#fff" stroke="#555"/><text x="310" y="684" font-size="14">[Table: Account | Tier | Reps On-site]</text>
+  </g>
+</svg>

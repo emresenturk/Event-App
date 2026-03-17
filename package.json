@@ -1,0 +1,21 @@
+{
+  "name": "event-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:stream": "npm run dev -w apps/stream-worker",
+    "dev:reg": "npm run dev -w apps/registration-site",
+    "dev:sponsor": "npm run dev -w apps/sponsor-portal",
+    "dev:dash": "npm run dev -w apps/dashboard",
+    "dev:scan": "npm run dev -w apps/scanner-app",
+    "dev": "npx concurrently \"npm run dev:api\" \"npm run dev:stream\" \"npm run dev:reg\" \"npm run dev:sponsor\" \"npm run dev:dash\" \"npm run dev:scan\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

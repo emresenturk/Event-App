@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1200" height="800" fill="#ffffff" stroke="#555" stroke-width="1"/>
+  <rect x="0" y="0" width="1200" height="80" fill="#f0f0f0" stroke="#555" stroke-width="1"/>
+  <text x="16" y="46.0" font-size="24" fill="#333">Event Sponsor Admin</text>
+  <rect x="0" y="80" width="260" height="720" fill="#fafafa" stroke="#555" stroke-width="1"/>
+  <text x="16" y="120" font-size="16" fill="#333">Nav</text>
+  <g>
+    <rect x="260" y="80" width="940" height="720" fill="#ffffff" stroke="#555" stroke-width="1"/>
+    <text x="300" y="140" font-size="20" fill="#333">Sponsor Portal</text>
+    <rect x="300" y="170" width="260" height="120" fill="#fff" stroke="#555"/><text x="310" y="200" font-size="16">Bronze ($25K) · 3 passes</text><rect x="310" y="220" width="120" height="34" fill="#eaeaea" stroke="#555"/><text x="320" y="242" font-size="14">Purchase</text>
+    <rect x="600" y="170" width="260" height="120" fill="#fff" stroke="#555"/><text x="610" y="200" font-size="16">Silver ($50K) · 5 passes</text><rect x="610" y="220" width="120" height="34" fill="#eaeaea" stroke="#555"/><text x="620" y="242" font-size="14">Purchase</text>
+    <rect x="900" y="170" width="260" height="120" fill="#fff" stroke="#555"/><text x="910" y="200" font-size="16">Gold ($125K) · 10 passes</text><rect x="910" y="220" width="120" height="34" fill="#eaeaea" stroke="#555"/><text x="920" y="242" font-size="14">Purchase</text>
+    <text x="300" y="330" font-size="16">Pass Allocation</text>
+    <rect x="300" y="350" width="780" height="260" fill="#fff" stroke="#555"/><text x="310" y="374" font-size="14">[Table: Email | Name | Status | Actions]</text>
+  </g>
+</svg>
