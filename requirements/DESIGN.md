@@ -74,14 +74,14 @@ flowchart TD
 flowchart TD
   S[Start] --> T[Select attendee class]
   T -->|Free classes| F[Collect profile fields]
-  T -->|Paid classes| P[Create payment intent + seat hold (15m TTL)]
-  F --> V[Validate & verify email]
+  T -->|Paid classes| P["Create payment intent + seat hold (15m TTL)"]
+  F --> V["Validate & verify email"]
   P --> C[Capture payment]
   C -->|Success| V
-  C -->|Fail/Timeout| R[Release seat; show retry]
+  C -->|"Fail/Timeout"| R["Release seat; show retry"]
   V --> W{Cap reached?}
-  W -->|No| OK[Create registration; send email+QR]
-  W -->|Yes| WL[Add to waitlist; send notice]
+  W -->|No| OK["Create registration; send email+QR"]
+  W -->|Yes| WL["Add to waitlist; send notice"]
   OK --> E[End]
   WL --> E
 ```
