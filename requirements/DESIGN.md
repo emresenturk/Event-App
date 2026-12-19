@@ -4,7 +4,7 @@
 ```mermaid
 flowchart TD
   subgraph Client
-    A[Public Site (Web/Mobile)]
+    A["Public Site (Web/Mobile)"]
     B[Sponsor Portal]
     C[Staff/Scanner App]
     D[Executive Dashboard]
